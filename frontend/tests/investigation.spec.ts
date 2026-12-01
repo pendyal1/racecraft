@@ -15,8 +15,8 @@ for(const c of cases)test(`${c.location}: investigate, persist, coach, reconstru
   await expect(page.getByRole('tabpanel')).toContainText('OpenF1');
  }
  await page.getByLabel('Your hypothesis',{exact:true}).fill(c.draft);
- await page.getByLabel('Tyre stints',{exact:true}).check();await page.getByLabel('Crossing gaps',{exact:true}).check();
- await page.reload();await expect(page.getByLabel('Your hypothesis',{exact:true})).toHaveValue(c.draft);await expect(page.getByLabel('Tyre stints',{exact:true})).toBeChecked();
+ await page.getByRole('checkbox',{name:'Tyre stints',exact:true}).check();await page.getByRole('checkbox',{name:'Crossing gaps',exact:true}).check();
+ await page.reload();await expect(page.getByLabel('Your hypothesis',{exact:true})).toHaveValue(c.draft);await expect(page.getByRole('checkbox',{name:'Tyre stints',exact:true})).toBeChecked();
  await page.getByLabel('Question for the investigation coach').fill('What should I check to test my theory?');
  await page.getByRole('button',{name:'Request coach hint'}).click();await expect(page.locator('.coach-hint')).toBeVisible({timeout:65000});
  await expect(page.locator('#reconstruction')).toHaveCount(0);
@@ -30,7 +30,7 @@ for(const c of cases)test(`${c.location}: investigate, persist, coach, reconstru
 test('unsupported mechanical explanation receives caution',async({page})=>{
  await page.goto('/#case=singapore');await expect(page.getByRole('tab',{name:'Tyre stints'})).toBeEnabled();await page.getByRole('tab',{name:'Tyre stints'}).click();await expect(page.getByRole('tab',{name:'Lap times'})).toBeEnabled();
  await page.getByLabel('Your hypothesis',{exact:true}).fill('Russell used fresh medium tyres after the VSC and closed the gap because a definite engine failure slowed Norris. This proves that a mechanical problem was the only cause.');
- await page.getByLabel('Lap times',{exact:true}).check();await page.getByLabel('Tyre stints',{exact:true}).check();
+ await page.getByRole('checkbox',{name:'Lap times',exact:true}).check();await page.getByRole('checkbox',{name:'Tyre stints',exact:true}).check();
  await page.getByRole('button',{name:'Submit & reconstruct'}).click();await expect(page.locator('#reconstruction')).toBeVisible({timeout:65000});
  await expect(page.locator('.feedback-label')).toHaveText('ROOM TO REFINE');await expect(page.locator('.feedback')).toContainText('not established');
 });

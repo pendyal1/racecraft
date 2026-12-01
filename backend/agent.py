@@ -131,7 +131,8 @@ async def live_coach(case_id,state,message,hypothesis):
             trace.append({'tool':fc.name,'arguments':fc.args,'status':'error' if 'error' in out else 'completed'})
             parts.append(types.Part.from_function_response(name=fc.name,response={'result':out}))
             if fc.name=='retrieve_evidence' and out.get('available'):evidence.append(out)
-            elif fc.name=='inspect_race_window':evidence.extend(x for x in out.values() if isinstance(x,dict) and x.get('available'))
+            elif fc.name=='inspect_race_window':evidence.extend(get_evidence(case_id,k) for k in ['laps','control'] if out.get(k,{}).get('available'))
+            elif fc.name=='compare_drivers' and out.get('available'):evidence.append(get_evidence(case_id,'laps'))
         contents.append(types.Content(role='tool',parts=parts))
         # Structured selection is a separate generation; tools are no longer exposed.
         response=await cl.aio.models.generate_content(model=MODEL,contents=contents,config=types.GenerateContentConfig(
