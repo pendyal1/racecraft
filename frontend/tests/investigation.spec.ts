@@ -39,3 +39,17 @@ test('unsupported mechanical explanation receives caution',async({page})=>{
 test('guide supports keyboard dismissal and focus containment',async({page})=>{
  await page.goto('/');await page.getByRole('button',{name:'How to investigate'}).click();await expect(page.getByRole('dialog')).toBeVisible();await page.getByRole('button',{name:'Close investigation guide'}).press('Shift+Tab');await expect(page.getByRole('button',{name:'Let’s investigate'})).toBeFocused();await page.keyboard.press('Escape');await expect(page.getByRole('dialog')).toHaveCount(0);
 });
+test('a delayed coach response cannot overwrite another case',async({page})=>{
+ let release!:()=>void;const gate=new Promise<void>(r=>{release=r;});
+ await page.route('**/api/cases/zandvoort/coach',async route=>{const response=await route.fetch();await gate;await route.fulfill({response});});
+ await page.goto('/#case=zandvoort');await expect(page.getByRole('button',{name:'Request coach hint'})).toBeEnabled();
+ await page.getByRole('button',{name:'Request coach hint'}).click();
+ await page.locator('.site-header').getByRole('link',{name:'Case files 03'}).click();
+ await page.getByRole('button',{name:/Investigate Silverstone:/}).click();await expect(page.getByRole('tab',{name:'Lap times'})).toBeEnabled();
+ const draft='This Silverstone draft must stay attached to its own investigation.';
+ await page.getByLabel('Your hypothesis',{exact:true}).fill(draft);
+ const received=page.waitForResponse('**/api/cases/zandvoort/coach');release();await received;
+ await page.getByRole('tab',{name:'Tyre stints'}).click();await expect(page.getByRole('tab',{name:'Lap times'})).toBeEnabled();
+ await expect(page.locator('.coach-hint')).toHaveCount(0);await expect(page.getByLabel('Your hypothesis',{exact:true})).toHaveValue(draft);
+ await expect(page.locator('.case-heading')).toContainText('Norris was ahead.');
+});

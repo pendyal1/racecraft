@@ -23,7 +23,7 @@ export function Plot({evidence,c,lap,onLap}:{evidence:Evidence;c:Case;lap:number
  {series.map(s=>{let path='';let previous=false;for(const r of s.rows){const v=val(r);if(typeof v!=='number'){previous=false;continue;}path+=`${previous?'L':'M'}${x(r.lap!)} ${y(v)} `;previous=true;}return <g key={s.number}><path d={path} fill="none" stroke={s.color} strokeWidth="2.5" strokeLinejoin="round"/>{s.rows.map((r,i)=>typeof val(r)==='number'?<circle key={i} cx={x(r.lap!)} cy={y(val(r)!)} r={r.lap===lap?5:3} fill={s.color} stroke="#111b1d" strokeWidth="2"/>:null)}</g>;})}
  <line x1={x(lap)} x2={x(lap)} y1={T} y2={H-B} className="cursor-line"/>
  {Array.from({length:hi-lo+1},(_,i)=>lo+i).map(n=><rect key={n} x={x(n)-(W-L-R)/(hi-lo)/2} y={T} width={(W-L-R)/(hi-lo)} height={H-T-B} fill="transparent" onPointerMove={()=>onLap(n)} onClick={()=>onLap(n)}/>)}
- <text x={L} y={13} className="axis-unit">SECONDS</text><text x={W-R} y={H-13} textAnchor="end" className="axis-unit">LAP</text>
+ <text x={L} y={13} className="axis-unit">SECONDS</text>
  </svg><div className="plot-readout" aria-live="polite"><span className="mono">LAP {lap}</span>{kind==='gaps'?<strong>{selected[0]?.gap==null?'Unavailable':`${selected[0].gap>0?'+':''}${selected[0].gap.toFixed(3)} s`} <small>{c.drivers[0].code} − {c.drivers[1].code}</small></strong>:c.drivers.map(d=>{const r=selected.find(a=>a.driver===d.number);return <span key={d.number} style={{color:d.color}}>{d.code} <strong>{r?.seconds==null?'Unavailable':`${r.seconds.toFixed(3)} s`}</strong>{r?.out_lap?<small>out-lap</small>:r?.in_lap?<small>in-lap</small>:null}</span>;})}</div></div>;
 }
 export function EvidenceView({ev,c,lap,onLap}:{ev:Evidence;c:Case;lap:number;onLap:(n:number)=>void}){
