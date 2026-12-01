@@ -6,7 +6,7 @@ const cases=[
 ];
 for(const c of cases)test(`${c.location}: investigate, persist, coach, reconstruct`,async({page})=>{
  const errors:string[]=[];page.on('pageerror',e=>errors.push(e.message));
- await page.goto('/');await page.getByRole('button',{name:new RegExp(`Investigate ${c.location}:`)}).click();
+ await page.goto('/');if(c.id==='zandvoort'){await expect(page.getByRole('button',{name:/Investigate Zandvoort:/})).toBeVisible();await page.screenshot({path:`../docs/screenshots/${test.info().project.name}-case-files.png`,fullPage:true});}await page.getByRole('button',{name:new RegExp(`Investigate ${c.location}:`)}).click();
  await expect(page.getByRole('heading',{name:'Evidence desk'})).toBeVisible();
  await expect(page.getByRole('tab',{name:'Lap times'})).toBeEnabled();
  await expect(page.locator('#reconstruction')).toHaveCount(0);
@@ -16,12 +16,14 @@ for(const c of cases)test(`${c.location}: investigate, persist, coach, reconstru
  }
  await page.getByLabel('Your hypothesis',{exact:true}).fill(c.draft);
  await page.getByRole('checkbox',{name:'Tyre stints',exact:true}).check();await page.getByRole('checkbox',{name:'Crossing gaps',exact:true}).check();
+ if(c.id==='zandvoort')await page.screenshot({path:`../docs/screenshots/${test.info().project.name}-evidence-desk.png`,fullPage:true});
  await page.reload();await expect(page.getByLabel('Your hypothesis',{exact:true})).toHaveValue(c.draft);await expect(page.getByRole('checkbox',{name:'Tyre stints',exact:true})).toBeChecked();
  await page.getByLabel('Question for the investigation coach').fill('What should I check to test my theory?');
  await page.getByRole('button',{name:'Request coach hint'}).click();await expect(page.locator('.coach-hint')).toBeVisible({timeout:65000});
  await expect(page.locator('#reconstruction')).toHaveCount(0);
  await expect(page.getByRole('button',{name:'Submit & reconstruct'})).toBeEnabled();
  await page.getByRole('button',{name:'Submit & reconstruct'}).click();await expect(page.locator('#reconstruction')).toBeVisible({timeout:65000});
+ if(c.id==='silverstone'&&test.info().project.name==='desktop')await page.screenshot({path:'../docs/screenshots/reconstruction.png',fullPage:true});
  await expect(page.getByRole('heading',{name:'Observed',exact:true})).toBeVisible();await expect(page.getByRole('heading',{name:'Still unresolved',exact:true})).toBeVisible();
  await page.reload();await expect(page.locator('#reconstruction')).toBeVisible();
  expect(errors).toEqual([]);

@@ -26,3 +26,8 @@ jobs:
         with:
           name: browser-diagnostics
           path: frontend/test-results
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: portfolio-screenshots
+          path: docs/screenshots
