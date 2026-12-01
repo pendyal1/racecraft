@@ -1,0 +1,30 @@
+steps:
+  - name: 'gcr.io/cloud-builders/docker'
+    args: ['build', '-t', 'us-east1-docker.pkg.dev/$PROJECT_ID/racecraft/app:$COMMIT_SHA', '.']
+  - name: 'gcr.io/cloud-builders/docker'
+    args: ['push', 'us-east1-docker.pkg.dev/$PROJECT_ID/racecraft/app:$COMMIT_SHA']
+  - name: 'gcr.io/google.com/cloudsdktool/cloud-sdk:slim'
+    entrypoint: gcloud
+    args:
+      - run
+      - deploy
+      - racecraft
+      - --project=$PROJECT_ID
+      - --region=us-east1
+      - --image=us-east1-docker.pkg.dev/$PROJECT_ID/racecraft/app:$COMMIT_SHA
+      - --service-account=${_RUNTIME_SA}
+      - --min=0
+      - --max=2
+      - --cpu=1
+      - --memory=512Mi
+      - --concurrency=16
+      - --timeout=90
+      - --cpu-throttling
+      - --update-env-vars=AGENT_MODE=vertex,GOOGLE_CLOUD_PROJECT=$PROJECT_ID,GOOGLE_CLOUD_LOCATION=global,GEMINI_MODEL=gemini-3.5-flash-lite,MODEL_REQUESTS_PER_HOUR=40
+      - --quiet
+images: ['us-east1-docker.pkg.dev/$PROJECT_ID/racecraft/app:$COMMIT_SHA']
+substitutions:
+  _RUNTIME_SA: '1027747864849-compute@developer.gserviceaccount.com'
+options:
+  logging: CLOUD_LOGGING_ONLY
+timeout: '1200s'

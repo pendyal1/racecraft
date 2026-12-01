@@ -1,0 +1,315 @@
+{
+  "schema": 1,
+  "source": "OpenF1",
+  "source_url": "https://openf1.org/docs/",
+  "license": "CC BY-NC-SA 4.0",
+  "retrieved": "2026-12-01",
+  "files": {
+    "zandvoort_laps_11.json": {
+      "sha256": "6487aa2af22c9d0cfdcc73d09d37e85821699edccca0735c62201df960a8b428",
+      "rows": 10,
+      "source_url": "https://api.openf1.org/v1/laps?session_key=9149&driver_number=11&lap_number>=1&lap_number<=10",
+      "local_filter": {
+        "drivers": [
+          11,
+          4
+        ],
+        "lap_window": [
+          1,
+          10
+        ],
+        "time_start": "2023-08-27T13:03:05.333000+00:00",
+        "time_end": "2023-08-27T13:18:35.683000+00:00"
+      }
+    },
+    "zandvoort_laps_4.json": {
+      "sha256": "99c7e6ac9fd938c0aad0647bbb19ded6ae6ded87338dc71c8dc50f2d75121780",
+      "rows": 10,
+      "source_url": "https://api.openf1.org/v1/laps?session_key=9149&driver_number=4&lap_number>=1&lap_number<=10",
+      "local_filter": {
+        "drivers": [
+          11,
+          4
+        ],
+        "lap_window": [
+          1,
+          10
+        ],
+        "time_start": "2023-08-27T13:03:05.333000+00:00",
+        "time_end": "2023-08-27T13:18:35.683000+00:00"
+      }
+    },
+    "zandvoort_pit.json": {
+      "sha256": "996b2ae6b9b1132cfe8b232d401d4334d4d80f6c82e2c6854b490e0d64e2bd13",
+      "rows": 3,
+      "source_url": "https://api.openf1.org/v1/pit?session_key=9149",
+      "local_filter": {
+        "drivers": [
+          11,
+          4
+        ],
+        "lap_window": [
+          1,
+          10
+        ],
+        "time_start": "2023-08-27T13:03:05.333000+00:00",
+        "time_end": "2023-08-27T13:18:35.683000+00:00"
+      }
+    },
+    "zandvoort_race_control.json": {
+      "sha256": "a656bace3650b64f684102e6d6baf20f9f5530d813315a92738d9cd91535c0be",
+      "rows": 16,
+      "source_url": "https://api.openf1.org/v1/race_control?session_key=9149",
+      "local_filter": {
+        "drivers": [
+          11,
+          4
+        ],
+        "lap_window": [
+          1,
+          10
+        ],
+        "time_start": "2023-08-27T13:03:05.333000+00:00",
+        "time_end": "2023-08-27T13:18:35.683000+00:00"
+      }
+    },
+    "zandvoort_stints.json": {
+      "sha256": "ed0885f0847bd9abd268d804dd175148eccd30de5fb7ac569b46c9150a1a3f04",
+      "rows": 4,
+      "source_url": "https://api.openf1.org/v1/stints?session_key=9149",
+      "local_filter": {
+        "drivers": [
+          11,
+          4
+        ],
+        "lap_window": [
+          1,
+          10
+        ],
+        "time_start": "2023-08-27T13:03:05.333000+00:00",
+        "time_end": "2023-08-27T13:18:35.683000+00:00"
+      }
+    },
+    "zandvoort_weather.json": {
+      "sha256": "ca9982e585319b05c12aa7944118d187fe624cd0fee55ef964f43a145fde3f0d",
+      "rows": 17,
+      "source_url": "https://api.openf1.org/v1/weather?session_key=9149",
+      "local_filter": {
+        "drivers": [
+          11,
+          4
+        ],
+        "lap_window": [
+          1,
+          10
+        ],
+        "time_start": "2023-08-27T13:03:05.333000+00:00",
+        "time_end": "2023-08-27T13:18:35.683000+00:00"
+      }
+    },
+    "silverstone_laps_4.json": {
+      "sha256": "17192288cf7835d33a56101da4106d749b265463b835a269115753acc3ff0303",
+      "rows": 11,
+      "source_url": "https://api.openf1.org/v1/laps?session_key=9558&driver_number=4&lap_number>=35&lap_number<=45",
+      "local_filter": {
+        "drivers": [
+          4,
+          44
+        ],
+        "lap_window": [
+          35,
+          45
+        ],
+        "time_start": "2024-07-07T14:57:31.466000+00:00",
+        "time_end": "2024-07-07T15:15:14.481000+00:00"
+      }
+    },
+    "silverstone_laps_44.json": {
+      "sha256": "55b09558c8f888bd98beafff3e8a968a811edd23f88bc7315969ac27fd534bb5",
+      "rows": 11,
+      "source_url": "https://api.openf1.org/v1/laps?session_key=9558&driver_number=44&lap_number>=35&lap_number<=45",
+      "local_filter": {
+        "drivers": [
+          4,
+          44
+        ],
+        "lap_window": [
+          35,
+          45
+        ],
+        "time_start": "2024-07-07T14:57:31.466000+00:00",
+        "time_end": "2024-07-07T15:15:14.481000+00:00"
+      }
+    },
+    "silverstone_pit.json": {
+      "sha256": "5e5f227b4edfcb455630b4692756fd19e590be926f6ffce5767f9e765d9620f3",
+      "rows": 2,
+      "source_url": "https://api.openf1.org/v1/pit?session_key=9558",
+      "local_filter": {
+        "drivers": [
+          4,
+          44
+        ],
+        "lap_window": [
+          35,
+          45
+        ],
+        "time_start": "2024-07-07T14:57:31.466000+00:00",
+        "time_end": "2024-07-07T15:15:14.481000+00:00"
+      }
+    },
+    "silverstone_race_control.json": {
+      "sha256": "559387fbc71867a1775ac913fea366cae852a4c6d6000893be2d5f9195222687",
+      "rows": 21,
+      "source_url": "https://api.openf1.org/v1/race_control?session_key=9558",
+      "local_filter": {
+        "drivers": [
+          4,
+          44
+        ],
+        "lap_window": [
+          35,
+          45
+        ],
+        "time_start": "2024-07-07T14:57:31.466000+00:00",
+        "time_end": "2024-07-07T15:15:14.481000+00:00"
+      }
+    },
+    "silverstone_stints.json": {
+      "sha256": "8afc21eb9e3442179a0e025b54060e411c5aa086635a5327f8be49447cb5b5cc",
+      "rows": 4,
+      "source_url": "https://api.openf1.org/v1/stints?session_key=9558",
+      "local_filter": {
+        "drivers": [
+          4,
+          44
+        ],
+        "lap_window": [
+          35,
+          45
+        ],
+        "time_start": "2024-07-07T14:57:31.466000+00:00",
+        "time_end": "2024-07-07T15:15:14.481000+00:00"
+      }
+    },
+    "silverstone_weather.json": {
+      "sha256": "59bd9c7a20dcaa78dda4c7ebdfbdc041d86882e0d8b7b0a399bdc02127492786",
+      "rows": 20,
+      "source_url": "https://api.openf1.org/v1/weather?session_key=9558",
+      "local_filter": {
+        "drivers": [
+          4,
+          44
+        ],
+        "lap_window": [
+          35,
+          45
+        ],
+        "time_start": "2024-07-07T14:57:31.466000+00:00",
+        "time_end": "2024-07-07T15:15:14.481000+00:00"
+      }
+    },
+    "singapore_laps_4.json": {
+      "sha256": "809a4d71331bc81258f31aba7605c74669fd13eaa165b78e9821c03aafcac932",
+      "rows": 17,
+      "source_url": "https://api.openf1.org/v1/laps?session_key=9165&driver_number=4&lap_number>=43&lap_number<=59",
+      "local_filter": {
+        "drivers": [
+          63,
+          4
+        ],
+        "lap_window": [
+          43,
+          59
+        ],
+        "time_start": "2023-09-17T13:16:25.921000+00:00",
+        "time_end": "2023-09-17T13:45:25.141000+00:00"
+      }
+    },
+    "singapore_laps_63.json": {
+      "sha256": "ba7cc4b3d3fd97f96b5ed45e1df101f61d88d4982e17fe7ccd505ba479b866dc",
+      "rows": 17,
+      "source_url": "https://api.openf1.org/v1/laps?session_key=9165&driver_number=63&lap_number>=43&lap_number<=59",
+      "local_filter": {
+        "drivers": [
+          63,
+          4
+        ],
+        "lap_window": [
+          43,
+          59
+        ],
+        "time_start": "2023-09-17T13:16:25.921000+00:00",
+        "time_end": "2023-09-17T13:45:25.141000+00:00"
+      }
+    },
+    "singapore_pit.json": {
+      "sha256": "d24e1f2d22ec2e580e4409d16dd20549d5dcaa5175bed427515b4113d09b69e0",
+      "rows": 1,
+      "source_url": "https://api.openf1.org/v1/pit?session_key=9165",
+      "local_filter": {
+        "drivers": [
+          63,
+          4
+        ],
+        "lap_window": [
+          43,
+          59
+        ],
+        "time_start": "2023-09-17T13:16:25.921000+00:00",
+        "time_end": "2023-09-17T13:45:25.141000+00:00"
+      }
+    },
+    "singapore_race_control.json": {
+      "sha256": "523d19336d5387b0c7acdff4bf7f55d5e7b21eda5629d5fa8ed54e597bf28f47",
+      "rows": 32,
+      "source_url": "https://api.openf1.org/v1/race_control?session_key=9165",
+      "local_filter": {
+        "drivers": [
+          63,
+          4
+        ],
+        "lap_window": [
+          43,
+          59
+        ],
+        "time_start": "2023-09-17T13:16:25.921000+00:00",
+        "time_end": "2023-09-17T13:45:25.141000+00:00"
+      }
+    },
+    "singapore_stints.json": {
+      "sha256": "176e7a3b44fee14be39695e6d6ca0a3a94dfb703ab26a191f65fc7f548ed4929",
+      "rows": 3,
+      "source_url": "https://api.openf1.org/v1/stints?session_key=9165",
+      "local_filter": {
+        "drivers": [
+          63,
+          4
+        ],
+        "lap_window": [
+          43,
+          59
+        ],
+        "time_start": "2023-09-17T13:16:25.921000+00:00",
+        "time_end": "2023-09-17T13:45:25.141000+00:00"
+      }
+    },
+    "singapore_weather.json": {
+      "sha256": "455c2ff654e987fa1453392a195dc90ec92e62dc46de0fbccc3d1a1b73962d34",
+      "rows": 31,
+      "source_url": "https://api.openf1.org/v1/weather?session_key=9165",
+      "local_filter": {
+        "drivers": [
+          63,
+          4
+        ],
+        "lap_window": [
+          43,
+          59
+        ],
+        "time_start": "2023-09-17T13:16:25.921000+00:00",
+        "time_end": "2023-09-17T13:45:25.141000+00:00"
+      }
+    }
+  }
+}

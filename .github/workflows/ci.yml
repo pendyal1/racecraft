@@ -1,0 +1,28 @@
+name: Validate Racecraft
+on: [push, pull_request, workflow_dispatch]
+permissions:
+  contents: read
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - run: pip install -r requirements-dev.txt
+      - run: python -m pytest -q
+      - run: npm ci --prefix frontend
+      - run: npm run build --prefix frontend
+      - run: npx --prefix frontend playwright install --with-deps chromium
+      - name: Start sample server
+        run: AGENT_MODE=sample uvicorn backend.main:app --host 127.0.0.1 --port 8087 > /tmp/racecraft-server.log 2>&1 &
+      - run: npm run test:e2e --prefix frontend
+      - uses: actions/upload-artifact@v4
+        if: failure()
+        with:
+          name: browser-diagnostics
+          path: frontend/test-results

@@ -1,0 +1,10 @@
+export type Kind='laps'|'tyres'|'pits'|'gaps'|'weather'|'control';
+export type Driver={number:number;code:string;name:string;color:string};
+export type Case={id:string;number:string;title:string;location:string;country:string;year:number;date:string;difficulty:string;minutes:string;question:string;intro:string;window:[number,number];drivers:Driver[];theme:string;skill:string};
+export type Row={lap?:number;driver?:number;seconds?:number|null;start?:number|string;end?:number;out_lap?:boolean;in_lap?:boolean;gap?:number|null;compound?:string;age_at_start?:number;lane_seconds?:number|null;stationary_seconds?:number|null;date?:string;rain?:number;air?:number;track?:number;message?:string;category?:string};
+export type Evidence={id:string;kind:Kind;title:string;purpose:string;sources:{label:string;url:string}[];available:boolean;rows:Row[];note?:string};
+export type Feedback={verdict:string;concepts_connected:number;concepts_total:number;evidence_used:number;summary:string;notes:string[];critic_notice:string;rubric:string};
+export type Reconstruction={observations:{text:string;evidence_id:string}[];interpretation:string;unresolved:string;complete:boolean;report:{url:string;label:string}};
+export type Progress={case_id:string;discovered:Kind[];hints:number;submitted:boolean;explanation:string;citations:Kind[];result:Feedback|null};
+export type Coach={mode:string;notice:string;hint:string;hint_level:number;suggested_evidence:Kind;trace:{tool:string;arguments:Record<string,unknown>;status:string}[]};
+export type Envelope={token:string;state:Progress;evidence:Evidence[];coach?:Coach;feedback?:Feedback;reconstruction?:Reconstruction|null};

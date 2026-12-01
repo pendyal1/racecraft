@@ -1,0 +1,22 @@
+[
+  {
+    "date": "2024-07-07T15:04:39.618000+00:00",
+    "session_key": 9558,
+    "stop_duration": null,
+    "meeting_key": 1240,
+    "lap_number": 38,
+    "driver_number": 44,
+    "pit_duration": 30,
+    "lane_duration": 30
+  },
+  {
+    "date": "2024-07-07T15:06:15.514000+00:00",
+    "session_key": 9558,
+    "stop_duration": null,
+    "meeting_key": 1240,
+    "lap_number": 39,
+    "driver_number": 4,
+    "pit_duration": 30.3,
+    "lane_duration": 30.3
+  }
+]
