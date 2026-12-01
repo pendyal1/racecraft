@@ -1,0 +1,24 @@
+{
+  "scenario": "two hints plus one critic, estimated aggregate token use",
+  "investigations": 100,
+  "input_tokens_each": 20000,
+  "output_tokens_each": 3000,
+  "active_seconds_each": 60,
+  "model_usd_each": 0.0135,
+  "compute_usd_each_before_free_tier": 0.001515,
+  "model_usd_total": 1.35,
+  "compute_usd_total_before_free_tier": 0.1515,
+  "excludes": [
+    "builds",
+    "image storage",
+    "logs",
+    "network egress",
+    "request charges",
+    "tax"
+  ],
+  "sources": [
+    "https://cloud.google.com/model-garden/pricing",
+    "https://cloud.google.com/run/pricing"
+  ],
+  "not_a_spending_cap": true
+}
