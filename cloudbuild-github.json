@@ -1,0 +1,87 @@
+{
+  "steps": [
+    {
+      "name": "gcr.io/cloud-builders/git",
+      "args": [
+        "clone",
+        "https://github.com/pendyal1/racecraft.git",
+        "racecraft"
+      ]
+    },
+    {
+      "name": "gcr.io/cloud-builders/git",
+      "dir": "racecraft",
+      "args": [
+        "checkout",
+        "${_REVISION}"
+      ]
+    },
+    {
+      "name": "gcr.io/cloud-builders/git",
+      "dir": "racecraft",
+      "args": [
+        "rev-parse",
+        "HEAD"
+      ]
+    },
+    {
+      "name": "python:3.12.15-slim",
+      "dir": "racecraft",
+      "entrypoint": "bash",
+      "args": [
+        "-c",
+        "pip install --no-cache-dir -r requirements-dev.txt && python -m pytest -q"
+      ]
+    },
+    {
+      "name": "gcr.io/cloud-builders/docker",
+      "dir": "racecraft",
+      "args": [
+        "build",
+        "-t",
+        "us-east1-docker.pkg.dev/$PROJECT_ID/racecraft/app:$BUILD_ID",
+        "."
+      ]
+    },
+    {
+      "name": "gcr.io/cloud-builders/docker",
+      "dir": "racecraft",
+      "args": [
+        "push",
+        "us-east1-docker.pkg.dev/$PROJECT_ID/racecraft/app:$BUILD_ID"
+      ]
+    },
+    {
+      "name": "gcr.io/google.com/cloudsdktool/cloud-sdk:slim",
+      "entrypoint": "gcloud",
+      "args": [
+        "run",
+        "deploy",
+        "racecraft",
+        "--project=$PROJECT_ID",
+        "--region=us-east1",
+        "--image=us-east1-docker.pkg.dev/$PROJECT_ID/racecraft/app:$BUILD_ID",
+        "--service-account=1027747864849-compute@developer.gserviceaccount.com",
+        "--min=0",
+        "--max=2",
+        "--cpu=1",
+        "--memory=512Mi",
+        "--concurrency=16",
+        "--timeout=90",
+        "--cpu-throttling",
+        "--update-env-vars=AGENT_MODE=vertex,GOOGLE_CLOUD_PROJECT=$PROJECT_ID,GOOGLE_CLOUD_LOCATION=global,GEMINI_MODEL=gemini-3.5-flash-lite,MODEL_REQUESTS_PER_HOUR=40",
+        "--quiet"
+      ]
+    }
+  ],
+  "images": [
+    "us-east1-docker.pkg.dev/$PROJECT_ID/racecraft/app:$BUILD_ID"
+  ],
+  "substitutions": {
+    "_REVISION": "main"
+  },
+  "options": {
+    "logging": "CLOUD_LOGGING_ONLY"
+  },
+  "timeout": "1200s"
+}
